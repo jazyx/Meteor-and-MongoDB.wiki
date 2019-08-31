@@ -46,7 +46,6 @@ Meteor.startup(() => {
 ```
 In a Terminal window:
 **`$ meteor`**
-```diff
 [[[[[ ~/Repos/Meteor/mongo ]]]]]              
 
 => Started proxy.                             
