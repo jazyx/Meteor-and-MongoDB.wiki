@@ -210,7 +210,7 @@ I20190901-11:43:25.056(3)? Tests complete. Closing connection to MongoDB.
 
 Note that your new `mongo-test.js` script is instanciated before Meteor reports that your app is running.
 
-Note also the line `Collection 'test' not dropped: NamespaceNotFound`. This happens only the first time you run your Meteor app, because the collection `test` in the db `custom` does not yet exist. If you restart Meteor or make a change to the js file and save it, the `mongo-test.js` script will be run again, but this time you will see `Collection 'test' dropped`.
+Note also the line `Collection 'test' not dropped: NamespaceNotFound`. This happens only the first time you run your Meteor app, because the collection `test` in the db `custom` does not yet exist. If you restart Meteor or make a change to the js file and save it, the `mongo-test.js` script will be run again, but this time you will see `Collection 'test' dropped`. And because the `test` collection is dropped and then recreated, there wil be only one `{ hello: "world" }` document, and its `_id` will be different.
 
 ```bash
 I20190901-11:43:44.509(3)? *** mongo-test.js is being loaded ***
