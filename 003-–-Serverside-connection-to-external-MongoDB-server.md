@@ -182,3 +182,48 @@ Meteor.startup(() => {
   // ... existing code
 });
 ```
+
+## Output in Terminal window
+
+```bash
+$ meteor
+[[[[[ ~/Repos/Meteor/mongo ]]]]]              
+
+=> Started proxy.                             
+=> Started MongoDB.                           
+I20190901-11:43:24.961(3)? *** mongo-test.js is being loaded ***
+I20190901-11:43:24.982(3)? +++ MongoTest is being instanciated +++
+I20190901-11:43:25.011(3)? --- Connected successfully to mongodb://localhost:27017 ---
+=> Started your app.
+
+=> App running at: http://localhost:3000/
+I20190901-11:43:25.019(3)? Collection 'test' not dropped: NamespaceNotFound
+I20190901-11:43:25.047(3)? 
+I20190901-11:43:25.048(3)? Showing all documents in collection 'test'...
+I20190901-11:43:25.052(3)? { _id: 5d6b84adb110ab602e12dd64, hello: 'world' }
+I20190901-11:43:25.053(3)? 
+I20190901-11:43:25.053(3)? Showing all collections...
+I20190901-11:43:25.056(3)? test
+I20190901-11:43:25.056(3)? 
+I20190901-11:43:25.056(3)? Tests complete. Closing connection to MongoDB.
+```
+
+Note that your new `mongo-test.js` script is instanciated before Meteor reports that your app is running.
+
+Note also the line `Collection 'test' not dropped: NamespaceNotFound`. This happens only the first time you run your Meteor app, because the collection `test` in the db `custom` does not yet exist. If you restart Meteor or make a change to the js file and save it, the `mongo-test.js` script will be run again, but this time you will see `Collection 'test' dropped`.
+
+```bash
+I20190901-11:43:44.509(3)? *** mongo-test.js is being loaded ***
+I20190901-11:43:44.509(3)? +++ MongoTest is being instanciated +++
+I20190901-11:43:44.562(3)? --- Connected successfully to mongodb://localhost:27017 ---
+=> Meteor server restarted
+I20190901-11:43:44.685(3)? Collection 'test' dropped
+I20190901-11:43:44.686(3)? 
+I20190901-11:43:44.686(3)? Showing all documents in collection 'test'...
+I20190901-11:43:44.686(3)? { _id: 5d6b84c0e32f476057931213, hello: 'world' }
+I20190901-11:43:44.687(3)? 
+I20190901-11:43:44.687(3)? Showing all collections...
+I20190901-11:43:44.687(3)? test
+I20190901-11:43:44.687(3)? 
+I20190901-11:43:44.687(3)? Tests complete. Closing connection to MongoDB
+```
