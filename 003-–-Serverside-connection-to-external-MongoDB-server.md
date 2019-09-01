@@ -77,7 +77,6 @@ class MongoTest {
     ).then(() => resolve())
   }
 
-
   insertTest(collectionName) {
     const collection = this.db.collection(collectionName);
     const document = { hello: "world" }
